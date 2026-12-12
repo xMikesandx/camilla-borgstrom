@@ -175,6 +175,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .hero .photo{background:#191716 url(img/camilla-hero.jpg) center 45%/cover no-repeat}
 .quote .pic{background:url(img/camilla.jpg) center/cover}
 .who i{background:url(img/camilla.jpg) center 30%/cover}
+.feature{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.player{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#191716 url(img/camilla-hero.jpg) center 40%/cover;box-shadow:0 24px 60px -24px #19171688}
+.player::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(25,23,22,.15),rgba(25,23,22,.75))}
+.player button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;color:#f3eee7;display:grid;place-items:center;align-content:center;gap:14px;font:600 15px Manrope,sans-serif}
+.player button i{width:84px;height:84px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 12px #e0a86b33;transition:transform .2s}
+.player button:hover i{transform:scale(1.06)}
+.player button i::after{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #1f1610}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.feature h3{font-size:clamp(26px,2.6vw,34px);margin:6px 0 14px}
+.feature p{color:var(--soft)}
+@media(max-width:760px){.feature{grid-template-columns:minmax(0,1fr)}}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:36px;list-style:none;padding:0}
 .vids a{display:block;height:100%;padding:20px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none}
 .vids a:hover{border-color:var(--gold)}
@@ -304,7 +315,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band" id="transmissions" style="background:var(--tint)"><div class="wrap">
   <div class="head">
     <div><p class="kick">Latest transmissions</p><h2>Listen <em>for free.</em></h2></div>
-    <p>A few of the most recent transmissions from the YouTube channel. Find a quiet moment, close your eyes and let it work.</p>
+    <p>The newest transmission from the YouTube channel, and a few more from recent weeks. Find a quiet moment, close your eyes and let it work.</p>
+  </div>
+  <div class="feature">
+    <div class="player" id="player"><button type="button" id="play" aria-label="Play the newest transmission"><i></i><span>Play · 14 min</span></button></div>
+    <div>
+      <p class="kick">Newest transmission</p>
+      <h3>12 12 Portal: Release 2026 and shift timelines</h3>
+      <p>A Light Language transmission for the 12 12 portal, to let go of what this year has held and step into a new timeline.</p>
+      <a class="btn out" href="https://www.youtube.com/watch?v=kuWX-XvMyNQ">Watch on YouTube</a>
+    </div>
   </div>
   <ul class="vids" id="vids"></ul>
   <div class="cta" style="margin-top:32px"><a class="btn" href="https://www.youtube.com/@CamillaBorgstrom">All transmissions on YouTube <span aria-hidden="true">→</span></a></div>
@@ -349,14 +369,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   document.getElementById('probs').innerHTML=P.map(p=>`<article class="prob" id="t-${p[0]}"><svg viewBox="0 0 40 40" aria-hidden="true">${I[p[0]]}</svg><h3>${p[1]}</h3><p class="sub">${p[2]}</p><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><p class="out"><b>Where we're heading</b>${p[4]}</p></article>`).join('');
 
   const V=[
-    ["December 2026","12 12 Portal: Release 2026 and shift timelines"],
-    ["November 2026","Light Language to clear heavy energetic interference"],
-    ["November 2026","Light Language and Reiki to hold you through the darkest moments"],
-    ["November 2026","11 11 Portal: clear mental blocks and manifest"],
-    ["October 2026","Light Language to clear survival mode"],
-    ["October 2026","Samhain: break ancestral vows and soul contracts"]
+    ["Iutl5wf0Uhg","November 2026","Light Language to clear heavy energetic interference"],
+    ["rvIkV2MTjh8","November 2026","Light Language and Reiki to hold you through the darkest moments"],
+    ["ClaXUfMp3Ko","November 2026","11 11 Portal: clear mental blocks and manifest"]
   ];
-  document.getElementById('vids').innerHTML=V.map(v=>`<li><a href="https://www.youtube.com/@CamillaBorgstrom/videos"><small>${v[0]}</small><b>${v[1]}</b></a></li>`).join('');
+  document.getElementById('vids').innerHTML=V.map(v=>`<li><a href="https://www.youtube.com/watch?v=${v[0]}"><small>${v[1]}</small><b>${v[2]}</b></a></li>`).join('');
+
+  document.getElementById('play').addEventListener('click',()=>{document.getElementById('player').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/kuWX-XvMyNQ?autoplay=1&rel=0" title="12 12 Portal: Release 2026 and shift timelines" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';});
 
   /* Booking calendar (preview). Slots set in Stockholm time, shown in the visitor's own time zone. */
   const HOURS=[10,11,13,14,15,17,18,19];
