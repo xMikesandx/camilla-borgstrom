@@ -387,7 +387,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   /* Booking calendar. With API set, times come from Mikael's Google Calendar and bookings are real.
      Without it, the calendar shows sample times and books nothing. */
-  const API='';
+  const API='https://script.google.com/macros/s/AKfycbwlxgeFaDrjV43jXY-qum69etWkNU2Vy0cRWMpTI_PSffcFZKzdBAmvxxpNNfb6wakK2Q/exec';
   const TZ='Europe/Stockholm';
   const $=id=>document.getElementById(id);
   const vtz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
