@@ -331,7 +331,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="row"><label for="kp">Phone<input id="kp" type="tel" autocomplete="tel" required></label><label for="ke">Email<input id="ke" type="email" autocomplete="email" required></label></div>
     <div class="row"><label for="kg">Gender<select id="kg"><option value="">Choose</option><option>Woman</option><option>Man</option><option>Non-binary</option><option>Prefer not to say</option></select></label><label for="ka">Age<input id="ka" type="number" inputmode="numeric" min="16" max="110"></label></div>
     <label for="km">What would you like help with?<textarea id="km" required></textarea></label>
-    <label class="chk" for="kc"><input id="kc" type="checkbox" required> I need help but can't afford a paid session right now.</label>
     <p class="kerr" id="kerr" role="alert"></p>
     <button class="btn" type="submit">Add me to the list</button>
     <p class="ok" id="kok" role="status"></p>
@@ -409,7 +408,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     const v=id=>document.getElementById(id).value.trim();const err=document.getElementById('kerr');
     if(!v('kp')||!v('ke')||!v('km')){err.textContent='Please fill in phone, email and what you would like help with.';return;}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('ke'))){err.textContent='Please check your email address.';return;}
-    if(!document.getElementById('kc').checked){err.textContent='Please confirm that you cannot afford a paid session right now.';return;}
     err.textContent='';const ok=document.getElementById('kok');ok.textContent='Thank you. In the live site you are now on the list and I will contact you when there is a free place. This is a preview, so nothing was sent.';ok.style.display='block';});
 }
 </script>
