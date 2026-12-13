@@ -429,6 +429,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     post({action:'cancel',token:ct}).then(j=>{d.textContent=j.ok?'Your call is cancelled. You are welcome to book a new time whenever you like.':'This call was already cancelled or has passed.';load();})
       .catch(()=>{d.textContent='Couldn’t cancel right now. Please try the link again.';});
     history.replaceState(null,'',location.pathname+'#book');}
+  /* Leave link from the waiting-list email: ?leave=TOKEN */
+  const lt=new URLSearchParams(location.search).get('leave');
+  if(lt&&API){const ok=document.getElementById('kok');ok.style.display='block';ok.textContent='Removing you from the waiting list…';
+    post({action:'leave',token:lt}).then(j=>{ok.textContent=j.ok?'You have left the waiting list. Thank you for letting the next person move up, and take good care of yourself.':'We couldn’t find that place on the list. It may already have been removed.';})
+      .catch(()=>{ok.textContent='Couldn’t update the list right now. Please try the link again.';});
+    history.replaceState(null,'',location.pathname+'#karma');}
   document.getElementById('kf').addEventListener('submit',e=>{e.preventDefault();
     const v=id=>document.getElementById(id).value.trim();const err=document.getElementById('kerr');const ok=document.getElementById('kok');
     if(!v('kp')||!v('ke')||!v('km')){err.textContent='Please fill in phone, email and what you would like help with.';return;}
@@ -437,7 +443,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     if(!API){ok.textContent='Thank you. The list opens very soon. Nothing was sent yet.';ok.style.display='block';return;}
     const btn=document.getElementById('ksub');btn.disabled=true;
     post({action:'signup',phone:v('kp'),email:v('ke'),gender:v('kg'),age:v('ka'),help:v('km'),website:v('khp')})
-      .then(j=>{if(j.ok){ok.textContent='Thank you. You are on the list, and I will contact you by phone or email when there is a free place.';ok.style.display='block';document.getElementById('kf').reset();}
+      .then(j=>{if(j.ok){ok.textContent='Thank you. You are on the waiting list. A confirmation is on its way to your email, and I will contact you when there is a place for you.';ok.style.display='block';document.getElementById('kf').reset();}
         else err.textContent='Something went wrong. Please check your details and try again.';})
       .catch(()=>{err.textContent='Something went wrong. Please check your connection and try again.';})
       .finally(()=>{btn.disabled=false;});});
