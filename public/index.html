@@ -297,9 +297,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <form class="step2" id="s2" novalidate>
       <p class="chosen" id="chosen" style="margin:0"></p>
       <div class="row"><label for="bn">Name<input id="bn" autocomplete="name"></label><label for="be">Email<input id="be" type="email" autocomplete="email"></label></div>
-      <label for="bp">Phone or WhatsApp<input id="bp" type="tel" autocomplete="tel"></label>
+      <label for="bp">Phone number with country code<input id="bp" type="tel" autocomplete="tel" placeholder="+46 70 123 45 67"></label>
+      <label class="chk" for="bw" style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="bw" type="checkbox" style="width:auto"> Call me by regular phone instead of WhatsApp</label>
+      <input id="bhp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <label for="bt">I'd like to talk about<select id="bt"><option>I feel stuck</option><option>Jealousy</option><option>Stress or burnout</option><option>A phobia or fear</option><option>Anxiety and worry</option><option>Relationship problems</option><option>Low self-esteem</option><option>The one-year program</option><option>Something else</option></select></label>
-      <button class="btn" type="submit">Confirm booking</button>
+      <p class="kerr" id="berr" role="alert" style="color:#b3261e;margin:0"></p>
+      <button class="btn" type="submit" id="bsub">Confirm booking</button>
     </form>
     <div class="done" id="done" role="status"></div>
   </div>
@@ -332,7 +335,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="row"><label for="kg">Gender<select id="kg"><option value="">Choose</option><option>Woman</option><option>Man</option><option>Non-binary</option><option>Prefer not to say</option></select></label><label for="ka">Age<input id="ka" type="number" inputmode="numeric" min="16" max="110"></label></div>
     <label for="km">What would you like help with?<textarea id="km" required></textarea></label>
     <p class="kerr" id="kerr" role="alert"></p>
-    <button class="btn" type="submit">Add me to the list</button>
+    <input id="khp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <button class="btn" type="submit" id="ksub">Add me to the list</button>
     <p class="ok" id="kok" role="status"></p>
   </form>
 </div></section>
@@ -381,34 +385,62 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   ];
   document.getElementById('probs').innerHTML=P.map(p=>`<article class="prob" id="p-${p[0]}"><svg viewBox="0 0 40 40" aria-hidden="true">${I[p[0]]}</svg><h3>${p[1]}</h3><p class="sub">${p[2]}</p><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><p class="out"><b>Where we're heading</b>${p[4]}</p></article>`).join('');
 
-  /* Booking calendar (preview). Slots are set in Stockholm time and shown in the visitor's own time zone. */
-  const HOURS=[9,10,11,13,14,15,16,17,18,19];
+  /* Booking calendar. With API set, times come from Mikael's Google Calendar and bookings are real.
+     Without it, the calendar shows sample times and books nothing. */
+  const API='';
   const TZ='Europe/Stockholm';
-  const offsetMin=d=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));return (Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute)-d.getTime())/60000;};
-  const slotDate=(y,m,d,h)=>{const guess=new Date(Date.UTC(y,m,d,h));return new Date(guess.getTime()-offsetMin(guess)*60000);};
-  const seed=(y,m,d)=>((y*373+m*31+d)*2654435761>>>0);
-  const days=[];const t=new Date();
-  for(let i=1;days.length<14;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);if(d.getDay()===0)continue;days.push(d);}
+  const $=id=>document.getElementById(id);
+  const vtz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
   const fmtT=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit'});
   const fmtL=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric'});
-  const now=Date.now();
-  const slotsFor=d=>{let s=seed(d.getFullYear(),d.getMonth(),d.getDate());return HOURS.filter(()=>{s=s*16807%2147483647;return s%10>2;}).map(h=>slotDate(d.getFullYear(),d.getMonth(),d.getDate(),h)).filter(x=>x.getTime()>now+3600e3);};
-  let sel=0,pick=null;
-  const $=id=>document.getElementById(id);
-  const renderDays=()=>{$('days').innerHTML=days.map((d,i)=>`<button type="button" class="day" data-i="${i}" aria-pressed="${i===sel}">${d.toLocaleDateString('en-US',{weekday:'short'})}<b>${d.getDate()}</b><small>${slotsFor(d).length} times</small></button>`).join('');};
-  const renderSlots=()=>{const s=slotsFor(days[sel]);$('slots').innerHTML=s.length?s.map(x=>`<button type="button" class="slot" data-t="${x.getTime()}" aria-pressed="${pick===x.getTime()}">${fmtT.format(x)}</button>`).join(''):'<p style="grid-column:1/-1;color:var(--soft)">No free times this day.</p>';};
-  $('tz').textContent='Times are shown in your time zone ('+(Intl.DateTimeFormat().resolvedOptions().timeZone||'local')+'). Sample availability for the preview.';
-  renderDays();renderSlots();
+  const dayKey=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+  let days=[],byDay={},sel=0,pick=null;
+  const sample=()=>{const HOURS=[9,10,11,13,14,15,16];const offsetMin=d=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));return (Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute)-d.getTime())/60000;};
+    const out=[];const t=new Date();for(let i=1;i<20;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);if(d.getDay()===0||d.getDay()===6)continue;HOURS.forEach((h,k)=>{if((d.getDate()+k)%3===0)return;const g=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),h));out.push(g.getTime()-offsetMin(g)*60000);});}return out;};
+  const setSlots=list=>{byDay={};list.sort((a,b)=>a-b).forEach(ms=>{const d=new Date(ms);const k=dayKey(d);(byDay[k]=byDay[k]||[]).push(ms);});
+    days=Object.keys(byDay).map(k=>new Date(byDay[k][0])).slice(0,20);sel=0;pick=null;renderDays();renderSlots();};
+  const renderDays=()=>{$('days').innerHTML=days.length?days.map((d,i)=>{const n=byDay[dayKey(d)].length;return `<button type="button" class="day" data-i="${i}" aria-pressed="${i===sel}">${d.toLocaleDateString('en-US',{weekday:'short'})}<b>${d.getDate()}</b><small>${n} ${n===1?'time':'times'}</small></button>`;}).join(''):'';};
+  const renderSlots=()=>{const s=days.length?byDay[dayKey(days[sel])]:[];$('slots').innerHTML=s.length?s.map(x=>`<button type="button" class="slot" data-t="${x}" aria-pressed="${pick===x}">${fmtT.format(new Date(x))}</button>`).join(''):'<p style="grid-column:1/-1;color:var(--soft)">There are no free times right now. Please check back in a few days.</p>';};
+  const tzNote=API?'':' Sample times: booking opens soon.';
+  $('tz').textContent='Times are shown in your time zone ('+(vtz||'local')+').'+tzNote;
+  const load=()=>{if(!API){setSlots(sample());return;}
+    $('slots').innerHTML='<p style="grid-column:1/-1;color:var(--soft)">Loading free times…</p>';
+    fetch(API+'?action=slots').then(r=>r.json()).then(j=>setSlots(j.slots||[])).catch(()=>{$('slots').innerHTML='<p style="grid-column:1/-1;color:var(--soft)">Couldn’t load free times. Please try again in a moment.</p>';});};
+  load();
   $('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;sel=+b.dataset.i;pick=null;$('s2').classList.remove('on');renderDays();renderSlots();});
   $('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;pick=+b.dataset.t;renderSlots();$('chosen').textContent=fmtL.format(new Date(pick))+' at '+fmtT.format(new Date(pick));$('s2').classList.add('on');$('done').style.display='none';});
   $('prev').addEventListener('click',()=>$('days').scrollBy({left:-230,behavior:'smooth'}));
   $('next').addEventListener('click',()=>$('days').scrollBy({left:230,behavior:'smooth'}));
-  $('s2').addEventListener('submit',e=>{e.preventDefault();const n=$('bn').value.trim();$('done').textContent='Thank you'+(n?', '+n:'')+'. In the live site this books '+$('chosen').textContent+' and sends a confirmation by email. This is a preview, so nothing was booked or sent.';$('done').style.display='block';$('s2').classList.remove('on');});
+  const post=body=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(r=>r.json());
+  const BERR={name:'Please write your name.',email:'Please check your email address.',phone:'Please write your phone number with country code, for example +46 70 123 45 67.',taken:'Sorry, someone just took that time. Please pick another.',slot:'That time is no longer available. Please pick another.'};
+  $('s2').addEventListener('submit',e=>{e.preventDefault();const n=$('bn').value.trim(),em=$('be').value.trim(),ph=$('bp').value.trim();const err=$('berr');
+    if(!n){err.textContent=BERR.name;return;} if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent=BERR.email;return;} if(!ph){err.textContent=BERR.phone;return;}
+    err.textContent='';
+    if(!API){$('done').textContent='Thank you, '+n+'. Online booking opens very soon. Nothing was booked yet.';$('done').style.display='block';$('s2').classList.remove('on');return;}
+    const btn=$('bsub');btn.disabled=true;btn.textContent='Booking…';const when=$('chosen').textContent;
+    post({action:'book',slot:pick,name:n,email:em,phone:ph,whatsapp:!$('bw').checked,topic:$('bt').value,tz:vtz,website:$('bhp').value})
+      .then(j=>{if(j.ok){$('done').textContent='Thank you, '+n+'. Your free call is booked for '+when+'. A confirmation is on its way to '+em+'.';$('done').style.display='block';$('s2').classList.remove('on');$('s2').reset();load();}
+        else{err.textContent=BERR[j.error]||'Something went wrong. Please try again.';if(j.error==='taken'||j.error==='slot')load();}})
+      .catch(()=>{err.textContent='Something went wrong. Please check your connection and try again.';})
+      .finally(()=>{btn.disabled=false;btn.textContent='Confirm booking';});});
+  /* Cancel link from the confirmation email: ?cancel=TOKEN */
+  const ct=new URLSearchParams(location.search).get('cancel');
+  if(ct&&API){const d=$('done');d.style.display='block';d.textContent='Cancelling your call…';
+    post({action:'cancel',token:ct}).then(j=>{d.textContent=j.ok?'Your call is cancelled. You are welcome to book a new time whenever you like.':'This call was already cancelled or has passed.';load();})
+      .catch(()=>{d.textContent='Couldn’t cancel right now. Please try the link again.';});
+    history.replaceState(null,'',location.pathname+'#book');}
   document.getElementById('kf').addEventListener('submit',e=>{e.preventDefault();
-    const v=id=>document.getElementById(id).value.trim();const err=document.getElementById('kerr');
+    const v=id=>document.getElementById(id).value.trim();const err=document.getElementById('kerr');const ok=document.getElementById('kok');
     if(!v('kp')||!v('ke')||!v('km')){err.textContent='Please fill in phone, email and what you would like help with.';return;}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('ke'))){err.textContent='Please check your email address.';return;}
-    err.textContent='';const ok=document.getElementById('kok');ok.textContent='Thank you. In the live site you are now on the list and I will contact you when there is a free place. This is a preview, so nothing was sent.';ok.style.display='block';});
+    err.textContent='';
+    if(!API){ok.textContent='Thank you. The list opens very soon. Nothing was sent yet.';ok.style.display='block';return;}
+    const btn=document.getElementById('ksub');btn.disabled=true;
+    post({action:'signup',phone:v('kp'),email:v('ke'),gender:v('kg'),age:v('ka'),help:v('km'),website:v('khp')})
+      .then(j=>{if(j.ok){ok.textContent='Thank you. You are on the list, and I will contact you by phone or email when there is a free place.';ok.style.display='block';document.getElementById('kf').reset();}
+        else err.textContent='Something went wrong. Please check your details and try again.';})
+      .catch(()=>{err.textContent='Something went wrong. Please check your connection and try again.';})
+      .finally(()=>{btn.disabled=false;});});
 }
 </script>
 </body>
