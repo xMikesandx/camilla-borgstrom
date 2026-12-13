@@ -197,6 +197,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  .offers td:first-child{width:auto}}
 @media(max-width:600px){.kfacts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.med{grid-template-columns:minmax(0,1fr)}.med img{max-width:200px}.broad{grid-template-columns:minmax(0,1fr)}.areas,.row{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}.offers tr{display:grid;grid-template-columns:1fr auto;padding:14px 0;border-bottom:1px solid var(--line)}.offers td{border:0;padding:2px 0}.offers td:nth-child(2){grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:no-preference){.hero .photo{animation:fade 1.6s ease-out both}@keyframes fade{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}}
+.notice{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,22,28,.62)}
+.notice.on{display:flex}
+.notice .box{background:#fff;color:#23252b;max-width:460px;width:100%;border-radius:20px;padding:30px 28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.notice .ic{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#f6f2ea;color:#b9783a;font-size:28px;line-height:1}
+.notice h3{font-family:Fraunces,serif;font-size:26px;margin:0 0 10px}
+.notice p{margin:0 0 20px;color:#4a4d57;line-height:1.55}
 </style>
 </head>
 <body>
@@ -365,6 +371,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer class="band" style="padding-block:32px"><div class="wrap"><span>© 2026 Mikael Sandberg</span><span><span class="ph">you@yourdomain.com</span></span><span>Preview. Highlighted fields are placeholders.</span></div></footer>
 
+<div class="notice" id="notice" role="dialog" aria-modal="true" aria-labelledby="nt"><div class="box"><div class="ic" id="ni">✓</div><h3 id="nt"></h3><p id="nx"></p><button class="btn" type="button" id="nc">Close</button></div></div>
 <script>
 {
   const I={
@@ -412,6 +419,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   $('prev').addEventListener('click',()=>$('days').scrollBy({left:-230,behavior:'smooth'}));
   $('next').addEventListener('click',()=>$('days').scrollBy({left:230,behavior:'smooth'}));
   const post=body=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(r=>r.json());
+  const notice=(title,text,icon,busy)=>{$('nt').textContent=title;$('nx').textContent=text;$('ni').textContent=icon||'✓';$('nc').style.display=busy?'none':'';$('notice').classList.add('on');if(!busy)$('nc').focus();};
+  $('nc').addEventListener('click',()=>$('notice').classList.remove('on'));
+  $('notice').addEventListener('click',e=>{if(e.target.id==='notice')$('notice').classList.remove('on');});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')$('notice').classList.remove('on');});
   const BERR={name:'Please write your name.',email:'Please check your email address.',phone:'Please write your phone number with country code, for example +46 70 123 45 67.',taken:'Sorry, someone just took that time. Please pick another.',slot:'That time is no longer available. Please pick another.'};
   $('s2').addEventListener('submit',e=>{e.preventDefault();const n=$('bn').value.trim(),em=$('be').value.trim(),ph=$('bp').value.trim();const err=$('berr');
     if(!n){err.textContent=BERR.name;return;} if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent=BERR.email;return;} if(!ph){err.textContent=BERR.phone;return;}
@@ -419,22 +430,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     if(!API){$('done').textContent='Thank you, '+n+'. Online booking opens very soon. Nothing was booked yet.';$('done').style.display='block';$('s2').classList.remove('on');return;}
     const btn=$('bsub');btn.disabled=true;btn.textContent='Booking…';const when=$('chosen').textContent;
     post({action:'book',slot:pick,name:n,email:em,phone:ph,whatsapp:!$('bw').checked,topic:$('bt').value,tz:vtz,website:$('bhp').value})
-      .then(j=>{if(j.ok){$('done').textContent='Thank you, '+n+'. Your free call is booked for '+when+'. A confirmation is on its way to '+em+'.';$('done').style.display='block';$('s2').classList.remove('on');$('s2').reset();load();}
+      .then(j=>{if(j.ok){$('done').textContent='Your free call is booked for '+when+'. A confirmation is on its way to '+em+'.';$('done').style.display='block';notice('Your call is booked','Thank you, '+n+'. Your free 20-minute call is booked for '+when+'. A confirmation with all the details is on its way to '+em+'.');$('s2').classList.remove('on');$('s2').reset();load();}
         else{err.textContent=BERR[j.error]||'Something went wrong. Please try again.';if(j.error==='taken'||j.error==='slot')load();}})
       .catch(()=>{err.textContent='Something went wrong. Please check your connection and try again.';})
       .finally(()=>{btn.disabled=false;btn.textContent='Confirm booking';});});
   /* Cancel link from the confirmation email: ?cancel=TOKEN */
   const ct=new URLSearchParams(location.search).get('cancel');
-  if(ct&&API){const d=$('done');d.style.display='block';d.textContent='Cancelling your call…';
-    post({action:'cancel',token:ct}).then(j=>{d.textContent=j.ok?'Your call is cancelled. You are welcome to book a new time whenever you like.':'This call was already cancelled or has passed.';load();})
-      .catch(()=>{d.textContent='Couldn’t cancel right now. Please try the link again.';});
-    history.replaceState(null,'',location.pathname+'#book');}
+  if(ct&&API){notice('Cancelling your call…','One moment, please.','…',true);
+    post({action:'cancel',token:ct}).then(j=>{if(j.ok)notice('Your call is cancelled','Thank you for letting me know. You are welcome to book a new time whenever you like.');else notice('Already cancelled','This call was already cancelled or has passed.','i');load();})
+      .catch(()=>notice('Something went wrong','Couldn’t cancel right now. Please try the link in your email again.','!'));
+    history.replaceState(null,'',location.pathname);}
   /* Leave link from the waiting-list email: ?leave=TOKEN */
   const lt=new URLSearchParams(location.search).get('leave');
-  if(lt&&API){const ok=document.getElementById('kok');ok.style.display='block';ok.textContent='Removing you from the waiting list…';
-    post({action:'leave',token:lt}).then(j=>{ok.textContent=j.ok?'You have left the waiting list. Thank you for letting the next person move up, and take good care of yourself.':'We couldn’t find that place on the list. It may already have been removed.';})
-      .catch(()=>{ok.textContent='Couldn’t update the list right now. Please try the link again.';});
-    history.replaceState(null,'',location.pathname+'#karma');}
+  if(lt&&API){notice('Removing you from the list…','One moment, please.','…',true);
+    post({action:'leave',token:lt}).then(j=>{if(j.ok)notice('You have left the waiting list','Thank you for letting the next person move up. Take good care of yourself, and you are always welcome back.');else notice('Already removed','We couldn’t find that place on the list. It may already have been removed.','i');})
+      .catch(()=>notice('Something went wrong','Couldn’t update the list right now. Please try the link in your email again.','!'));
+    history.replaceState(null,'',location.pathname);}
   document.getElementById('kf').addEventListener('submit',e=>{e.preventDefault();
     const v=id=>document.getElementById(id).value.trim();const err=document.getElementById('kerr');const ok=document.getElementById('kok');
     if(!v('kp')||!v('ke')||!v('km')){err.textContent='Please fill in phone, email and what you would like help with.';return;}
@@ -443,7 +454,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     if(!API){ok.textContent='Thank you. The list opens very soon. Nothing was sent yet.';ok.style.display='block';return;}
     const btn=document.getElementById('ksub');btn.disabled=true;
     post({action:'signup',phone:v('kp'),email:v('ke'),gender:v('kg'),age:v('ka'),help:v('km'),website:v('khp')})
-      .then(j=>{if(j.ok){ok.textContent='Thank you. You are on the waiting list. A confirmation is on its way to your email, and I will contact you when there is a place for you.';ok.style.display='block';document.getElementById('kf').reset();}
+      .then(j=>{if(j.ok){ok.textContent='You are on the waiting list. A confirmation is on its way to your email.';ok.style.display='block';document.getElementById('kf').reset();notice('You are on the waiting list','Thank you. A confirmation is on its way to your email. There is a queue, so it can take a while, and I will contact you by phone or email when there is a place for you.');}
         else err.textContent='Something went wrong. Please check your details and try again.';})
       .catch(()=>{err.textContent='Something went wrong. Please check your connection and try again.';})
       .finally(()=>{btn.disabled=false;});});
