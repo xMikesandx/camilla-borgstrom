@@ -235,7 +235,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <p style="margin:18px 0 0;font:400 clamp(22px,2.4vw,30px)/1.3 Newsreader,serif;color:#ece5dc;max-width:760px">Different people. Different stories. Surprisingly similar problems.</p>
   <p class="kick" style="color:var(--gold);margin-top:14px">Live with Mikael Sandberg</p>
   <p style="margin-top:22px;max-width:640px;color:#ddd5cb;font-size:18px">Small groups that meet on Zoom every week. Bring your own challenges, ask questions, or simply listen. Drop-in €19 or membership €49/month.</p>
-  <div class="cta" style="margin-top:28px"><a class="btn" href="#gf">Join the waiting list <span aria-hidden="true">→</span></a><small style="color:var(--darksoft)">Not binding · A new group starts at 5 people</small></div>
+  <div class="cta" style="margin-top:28px"><a class="btn" href="#gf">Join the waiting list <span aria-hidden="true">→</span></a><small style="color:var(--darksoft)">Not binding · I contact you personally before anything is decided</small></div>
 </div></header>
 
 <section class="band" id="group"><div class="wrap kgrid">
@@ -257,7 +257,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <tr><td>No minimum commitment</td><td>✓</td><td>✓</td></tr>
       <tr><td></td><td><a class="btn" href="#gf" data-plan="Drop-in">Book a session</a></td><td><a class="btn" href="#gf" data-plan="Membership">Become a member</a></td></tr>
     </table>
-    <p style="font-size:14px;color:var(--soft)">Groups start as soon as five people have signed up for roughly the same days and times, so both buttons take you to the waiting list. You pay first when your group starts.</p>
+    <p style="font-size:14px;color:var(--soft)">New groups are formed when enough people want roughly the same days and times, so both buttons take you to the waiting list. I contact you personally first, and nothing is paid until we have all agreed.</p>
     <h3 style="margin-top:28px">What can we talk about?</h3>
     <p style="margin-top:8px"><b>Absolutely anything.</b> Whether it's something you've been struggling with for years, a difficult decision you need to make, something that happened yesterday or simply a thought you'd like to explore. Some examples:</p>
     <ul class="gtopics"><li>Relationships and jealousy</li><li>Anxiety and overthinking</li><li>Self-esteem and confidence</li><li>Family and friendships</li><li>Career and business</li><li>Money and financial worries</li><li>Loneliness and belonging</li><li>Sexuality and intimacy</li><li>Fear and insecurity</li><li>Motivation and procrastination</li><li>Happiness and fulfilment</li><li>Spirituality and the meaning of life</li><li>Personal and professional challenges</li></ul>
@@ -272,7 +272,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
   <form class="kform" id="gf" novalidate>
     <h3>Join the waiting list</h3>
-    <p style="margin:0;color:var(--soft);font-size:15px">Groups start on a rolling basis. As soon as five people want roughly the same days and times, a new group starts and I email you the Zoom link. Signing up is <b>not binding</b>.</p>
+    <p style="margin:0;color:var(--soft);font-size:15px">Groups start on a rolling basis. When enough people want roughly the same days and times, I contact you personally to make sure they suit you. Once we all agree, you sign up for real, and that is when payment and commitment happen. Joining the waiting list is <b>not binding</b>.</p>
     <div class="row"><label for="gn">Name<input id="gn" type="text" autocomplete="name" required></label><label for="ge">Email<input id="ge" type="email" autocomplete="email" required></label></div>
     <label for="gp">Phone (optional)<input id="gp" type="tel" autocomplete="tel"></label>
     <fieldset class="pick"><legend>Which days suit you best?</legend><label><input type="checkbox" name="gd" value="Monday"><span>Mon</span></label><label><input type="checkbox" name="gd" value="Tuesday"><span>Tue</span></label><label><input type="checkbox" name="gd" value="Wednesday"><span>Wed</span></label><label><input type="checkbox" name="gd" value="Thursday"><span>Thu</span></label><label><input type="checkbox" name="gd" value="Friday"><span>Fri</span></label><label><input type="checkbox" name="gd" value="Saturday"><span>Sat</span></label><label><input type="checkbox" name="gd" value="Sunday"><span>Sun</span></label></fieldset>
@@ -322,7 +322,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     err.textContent='';
     const btn=document.getElementById('gsub');btn.disabled=true;
     post({action:'groupsignup',plan:(document.querySelector('input[name=gplan]:checked')||{}).value||'',name:v('gn'),email:v('ge'),phone:v('gp'),days:pick('gd'),times:pick('gt'),tz:gtz,note:v('gm'),website:v('ghp')})
-      .then(j=>{if(j.ok){document.getElementById('gf').reset();notice('You are on the waiting list','Thank you. A confirmation is on its way to your email. As soon as there are five of us who suit the same days and times, I will contact you. Signing up is not binding.');}
+      .then(j=>{if(j.ok){document.getElementById('gf').reset();notice('You are on the waiting list','Thank you. A confirmation is on its way to your email. When there are enough of us for the same days and times, I will contact you personally so we can agree on the details. Joining the list is not binding.');}
         else err.textContent='Something went wrong. Please check your details and try again.';})
       .catch(()=>{err.textContent='Something went wrong. Please check your connection and try again.';})
       .finally(()=>{btn.disabled=false;});});
