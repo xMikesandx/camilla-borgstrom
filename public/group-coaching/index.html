@@ -6,14 +6,14 @@
 <title>Online group coaching | Mikael Sandberg</title>
 <meta name="claude:search" content="A personal website for a therapeutic coach helping people who feel stuck solve problems, handle life and feel better, with examples such as jealousy, stress, phobias, anxiety and relationships. Visitors find his podcasts and audiobook, can sign up for free Free Helping Hand Sessions, read his story and approach, see ways to work with him and book a free 20-minute call in a built-in booking calendar. Dark charcoal header with his portrait faded into the background, warm cream sections, gold italic serif accents, similar to a premium therapist or coach landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 
 /* VOICE  calm, confident, personal; same family look as svartsjuka.com (Mikael's own site, chosen by him)
    IDEA   a quiet evening conversation: dark room, warm lamp light, one person listening
    PICTURE Mikael's portrait faded into a charcoal header, gold italic accent in the headline
    COLOUR charcoal #191716, cream #fbf9f5, warm gold #e0a86b, soft taupe text
-   TYPE   Newsreader display + Manrope text
+   TYPE   Lora display + Manrope text
    LAYOUT header with text left and portrait right; stats row; cream sections; booking calendar beside its pitch; phone: portrait on top fading into text */
 :root{color-scheme:light dark;
 --bg:light-dark(#fbf9f5,#141211);
@@ -32,11 +32,11 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin:0}
 h1{font-size:clamp(42px,5.6vw,72px)}
 h2{font-size:clamp(32px,3.8vw,48px)}
 h3{font-size:24px;line-height:1.2}
-h1 em,h2 em{font-style:italic;color:var(--gold)}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
 h2 em{color:var(--goldink)}
 p{margin:0 0 1em;max-width:62ch}
 a{color:inherit}
@@ -50,7 +50,7 @@ a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 nav{position:absolute;inset:0 0 auto;z-index:5;color:var(--darkink)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;padding:18px max(5vw,16px);flex-wrap:wrap}
-.logo{text-decoration:none;font:500 22px Newsreader,serif}
+.logo{text-decoration:none;font:500 22px Lora,serif}
 .logo span{color:var(--gold)}
 .links{display:flex;flex-wrap:wrap;gap:2px 24px;align-items:center;font-size:14px;font-weight:500}
 .links a{text-decoration:none;padding:8px 0;color:#e7e0d7}
@@ -71,7 +71,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px
 .stats{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .stats div{border-top:1px solid #ffffff22;padding:22px 20px 0 0}
 .stats div+div{border-left:1px solid #ffffff22;padding-left:20px}
-.stats b{display:block;font:400 clamp(34px,4vw,48px)/1 Newsreader,serif;color:var(--darkink)}
+.stats b{display:block;font:400 clamp(34px,4vw,48px)/1 Lora,serif;color:var(--darkink)}
 .stats span{font-size:14px;color:var(--darksoft)}
 .chiplab{font-size:13px;color:var(--darksoft);margin:-8px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
@@ -90,14 +90,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px
 .prob ul{grid-column:1/-1;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px;font-size:16px}
 .prob li{padding-left:24px;position:relative}
 .prob li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:1.5px;background:var(--gold)}
-.prob .out{grid-column:1/-1;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font:italic 400 19px/1.35 Newsreader,serif;max-width:none}
+.prob .out{grid-column:1/-1;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font:400 19px/1.35 Lora,serif;max-width:none}
 .prob .out b{font:600 13px Manrope,sans-serif;font-style:normal;color:var(--goldink);display:block;margin-bottom:2px}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
-.intro .big{font:400 clamp(24px,2.4vw,30px)/1.3 Newsreader,serif;max-width:26ch;margin:0}
+.intro .big{font:400 clamp(24px,2.4vw,30px)/1.3 Lora,serif;max-width:26ch;margin:0}
 .quote{background:var(--dark);color:var(--darkink)}
 .quote .wrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .quote .pic{aspect-ratio:4/5;border-radius:16px;background:url(img/mikael.jpg) center/cover}
-.quote blockquote{margin:0;font:italic 400 clamp(26px,3.2vw,40px)/1.25 Newsreader,serif;text-wrap:balance}
+.quote blockquote{margin:0;font:400 clamp(26px,3.2vw,40px)/1.25 Lora,serif;text-wrap:balance}
 .quote blockquote::before{content:"“";display:block;font-size:80px;line-height:.6;color:var(--gold);margin-bottom:10px}
 .quote cite{display:block;margin-top:22px;font:600 15px Manrope,sans-serif;font-style:normal;color:var(--gold)}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 56px;align-items:end}
@@ -108,7 +108,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px
 .areas p{margin:8px 0 0;color:var(--soft);font-size:16px}
 .steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .steps li{border-top:1px solid var(--line);padding-top:20px}
-.steps b{display:block;font:italic 400 44px/1 Newsreader,serif;color:var(--goldink);margin-bottom:12px}
+.steps b{display:block;font:400 44px/1 Lora,serif;color:var(--goldink);margin-bottom:12px}
 .steps p{color:var(--soft);font-size:16px;margin-top:8px}
 .bookband{background:var(--dark);color:var(--darkink)}
 .bookgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -122,7 +122,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px
 .days{display:flex;gap:8px;align-items:center}
 .days .rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;flex:1;padding:2px}
 .day{scroll-snap-align:start;flex:none;width:68px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 0;text-align:center;cursor:pointer;font:500 13px Manrope,sans-serif}
-.day b{display:block;font:500 22px/1.1 Newsreader,serif}
+.day b{display:block;font:500 22px/1.1 Lora,serif}
 .day small{display:block;font-size:11px;color:var(--soft)}
 .day[aria-pressed=true]{background:var(--dark);color:var(--darkink);border-color:var(--dark)}
 .day[aria-pressed=true] small{color:var(--darksoft)}
@@ -156,7 +156,7 @@ input,textarea,select{font:16px Manrope,sans-serif;padding:12px 14px;border-radi
 .kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .kfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}
 .kfacts div{border-top:1px solid #ffffff2a;padding-top:14px}
-.kfacts b{display:block;font:400 clamp(28px,3vw,38px)/1 Newsreader,serif;color:var(--gold);white-space:nowrap}
+.kfacts b{display:block;font:400 clamp(28px,3vw,38px)/1 Lora,serif;color:var(--gold);white-space:nowrap}
 .kfacts span{font-size:14px;color:var(--darksoft)}
 .honor{border-left:2px solid var(--gold);padding-left:16px;color:#ddd5cb;font-style:italic}
 .kform{display:grid;gap:14px;background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,30px)}
@@ -165,14 +165,14 @@ input,textarea,select{font:16px Manrope,sans-serif;padding:12px 14px;border-radi
 .kerr{margin:0;color:light-dark(#a3321c,#ff9a80);font-size:14px;min-height:0}
 .offers{width:100%;border-collapse:collapse;margin-top:32px}
 .offers td{padding:20px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.offers td:first-child{font:400 24px/1.2 Newsreader,serif;width:30%}
+.offers td:first-child{font:400 24px/1.2 Lora,serif;width:30%}
 .offers td:nth-child(2){color:var(--soft);font-size:16px}
 .offers tr.feat td{background:var(--tint)}
 .offers tr.feat td:first-child{color:var(--goldink)}
 .offers td:last-child{text-align:right;white-space:nowrap;font-weight:700}
 .bookcover{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .cover{aspect-ratio:2/3;border-radius:3px 8px 8px 3px;background:linear-gradient(150deg,#2a2522,#191716);color:var(--darkink);padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 0 #0e0d0c,12px 14px 0 #19171618}
-.cover b{font:400 26px/1.05 Newsreader,serif}
+.cover b{font:400 26px/1.05 Lora,serif}
 .cover b em{color:var(--gold)}
 .cover i{font-style:normal;font-size:12px;color:var(--darksoft)}
 details{border-bottom:1px solid var(--line)}
@@ -200,7 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(prefers-reduced-motion:no-preference){.hero .photo{animation:fade 1.6s ease-out both}@keyframes fade{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}}
 .plans{width:100%;border-collapse:collapse;margin:28px 0 10px;background:var(--card);border-radius:16px;overflow:hidden;font-size:15px}
 .plans th,.plans td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:center}
-.plans th{font:400 20px/1.2 Newsreader,serif}
+.plans th{font:400 20px/1.2 Lora,serif}
 .plans td:first-child,.plans th:first-child{text-align:left;color:var(--soft)}
 .plans tr:last-child td{border-bottom:0}
 .plans .btn{padding:10px 14px;font-size:14px;white-space:nowrap}
@@ -220,8 +220,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .notice.on{display:flex}
 .notice .box{background:#fff;color:#23252b;max-width:460px;width:100%;border-radius:20px;padding:30px 28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .notice .ic{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#f6f2ea;color:#b9783a;font-size:28px;line-height:1}
-.notice h3{font-family:Newsreader,serif;font-size:26px;margin:0 0 10px}
+.notice h3{font-family:Lora,serif;font-size:26px;margin:0 0 10px}
 .notice p{margin:0 0 20px;color:#4a4d57;line-height:1.55}
+/* No italics: Mikael wants plain J and f everywhere */
+em,i,cite,blockquote{font-style:normal}
 </style>
 </head>
 <body>
@@ -232,7 +234,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <header class="band karma" id="top" style="padding-top:clamp(130px,14vw,170px)"><div class="wrap">
   <h1>Online <em>group coaching</em></h1>
-  <p style="margin:18px 0 0;font:400 clamp(22px,2.4vw,30px)/1.3 Newsreader,serif;color:#ece5dc;max-width:760px">Different people. Different stories. Surprisingly similar problems.</p>
+  <p style="margin:18px 0 0;font:400 clamp(22px,2.4vw,30px)/1.3 Lora,serif;color:#ece5dc;max-width:760px">Different people. Different stories. Surprisingly similar problems.</p>
   <p class="kick" style="color:var(--gold);margin-top:14px">Live with Mikael Sandberg</p>
   <p style="margin-top:22px;max-width:640px;color:#ddd5cb;font-size:18px">Small groups that meet on Zoom every week. Bring your own challenges, ask questions, or simply listen. Drop-in €19 or membership €49/month.</p>
   <div class="cta" style="margin-top:28px"><a class="btn" href="#gf">Join the waiting list <span aria-hidden="true">→</span></a><small style="color:var(--darksoft)">Not binding · I contact you personally before anything is decided</small></div>
