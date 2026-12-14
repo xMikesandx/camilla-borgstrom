@@ -197,6 +197,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  .offers td:first-child{width:auto}}
 @media(max-width:600px){.kfacts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.med{grid-template-columns:minmax(0,1fr)}.med img{max-width:200px}.broad{grid-template-columns:minmax(0,1fr)}.areas,.row{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}.offers tr{display:grid;grid-template-columns:1fr auto;padding:14px 0;border-bottom:1px solid var(--line)}.offers td{border:0;padding:2px 0}.offers td:nth-child(2){grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:no-preference){.hero .photo{animation:fade 1.6s ease-out both}@keyframes fade{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}}
+.plans{width:100%;border-collapse:collapse;margin:28px 0 10px;background:var(--card);border-radius:16px;overflow:hidden;font-size:15px}
+.plans th,.plans td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:center}
+.plans th{font:400 20px/1.2 Fraunces,serif}
+.plans td:first-child,.plans th:first-child{text-align:left;color:var(--soft)}
+.plans tr:last-child td{border-bottom:0}
+.plans .btn{padding:10px 14px;font-size:14px;white-space:nowrap}
+@media(max-width:600px){.plans{font-size:13px}.plans th,.plans td{padding:10px 6px}.plans .btn{white-space:normal}}
+.gtopics{columns:2;column-gap:28px;padding-left:20px;margin:14px 0 0;color:var(--soft)}
+.gtopics li{margin:0 0 6px;break-inside:avoid}
+.pick{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.pick legend{font-weight:500;font-size:14px;margin-bottom:6px;padding:0}
+.pick label{display:block;position:relative}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px;cursor:pointer}
+.pick input:checked+span{background:var(--gold);border-color:var(--gold);color:#1f1610}
+.pick input:focus-visible+span{outline:2px solid var(--goldink);outline-offset:2px}
+@media(max-width:600px){.gtopics{columns:1}}
+@media(min-width:761px){#gf{position:sticky;top:24px}}
 .notice{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,22,28,.62)}
 .notice.on{display:flex}
 .notice .box{background:#fff;color:#23252b;max-width:460px;width:100%;border-radius:20px;padding:30px 28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -208,7 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top">mikael<span>sandberg</span></a>
-  <div class="links"><a href="#about">About</a><a href="#help">How I help</a><a href="#approach">Approach</a><a href="#work">Work with me</a><a href="#karma">Helping Hand</a><a href="#listen">Listen</a><a href="#faq">Questions</a><a class="btn out" href="#book">Free call</a></div>
+  <div class="links"><a href="#about">About</a><a href="#help">How I help</a><a href="#approach">Approach</a><a href="#work">Work with me</a><a href="#group">Group coaching</a><a href="#karma">Helping Hand</a><a href="#listen">Listen</a><a href="#faq">Questions</a><a class="btn out" href="#book">Free call</a></div>
 </div></nav>
 
 <header class="hero" id="top">
@@ -319,11 +337,64 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h2>Ways we can <em>work together.</em></h2>
   <table class="offers">
     <tr><td>First call</td><td>20 minutes to get to know each other and see if I'm the right person for you.</td><td>Free</td></tr>
-    <tr><td>Single session</td><td>50 minutes by WhatsApp or phone, for one specific issue.</td><td>€150</td></tr>
+    <tr><td>Private session</td><td>25 minutes by WhatsApp or phone, when you need more personal attention.</td><td>€85</td></tr>
+    <tr><td>Private session</td><td>50 minutes by WhatsApp or phone, to explore something in greater depth.</td><td>€150</td></tr>
+    <tr><td>Private coaching package</td><td>10 × 25 minutes. Save €250, that's just €60 per session.</td><td>€600</td></tr>
     <tr><td>Couples session</td><td>90 minutes for you and your partner together.</td><td><span class="ph">€200</span></td></tr>
+    <tr><td>Online group coaching</td><td>90 minutes online, at most 8 people. Drop-in €19, or a membership at €49/month with 4 sessions and a private WhatsApp community. <a href="#group" style="color:var(--goldink)">Read more</a></td><td>From €19</td></tr>
     <tr><td>Free Helping Hand Sessions</td><td>Six free 25-minute sessions set aside every week for people who need help but can't afford it. <a href="#karma" style="color:var(--goldink)">Read more</a></td><td>Free</td></tr>
     <tr class="feat"><td>One-year program</td><td>A 25-minute call once a week for a whole year. Together we build lasting processes in the different areas of your life, step by step, with steady support along the way.</td><td>€3,500</td></tr>
   </table>
+</div></section>
+
+<section class="band" id="group" style="background:var(--tint)"><div class="wrap kgrid">
+  <div>
+    <p class="kick">Online group coaching</p>
+    <h2>Different people. Different stories. <em>Surprisingly similar problems.</em></h2>
+    <p style="margin-top:22px;font-weight:600">Live group coaching with Mikael Sandberg</p>
+    <h3 style="margin-top:28px">How group coaching works</h3>
+    <p style="margin-top:8px"><b>What if someone else's problem could help you solve your own?</b></p>
+    <p>Every week, we meet online to discuss whatever is on your mind. You can bring your own challenges, ask questions, share your experiences or simply listen.</p>
+    <p>You'll often discover that other people struggle with the very same things you do. Sometimes, listening to someone else's coaching session can give you the breakthrough you've been looking for.</p>
+    <p>There is no predefined curriculum or fixed agenda. Each session is shaped by the people attending and what they want to talk about.</p>
+    <table class="plans">
+      <tr><th></th><th>Drop-in</th><th>Monthly membership</th></tr>
+      <tr><td>Price</td><td><b>€19</b></td><td><b>€49</b>/month</td></tr>
+      <tr><td>Group coaching sessions</td><td>1</td><td>4 per month</td></tr>
+      <tr><td>Session duration</td><td>90 minutes</td><td>90 minutes</td></tr>
+      <tr><td>Maximum participants</td><td>8</td><td>8</td></tr>
+      <tr><td>Personal coaching within the group</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Private WhatsApp community</td><td>–</td><td>✓</td></tr>
+      <tr><td>No minimum commitment</td><td>✓</td><td>✓</td></tr>
+      <tr><td></td><td><a class="btn" href="#gf" data-plan="Drop-in">Book a session</a></td><td><a class="btn" href="#gf" data-plan="Membership">Become a member</a></td></tr>
+    </table>
+    <p style="font-size:14px;color:var(--soft)">Groups start as soon as five people have signed up for roughly the same days and times, so both buttons take you to the waiting list. You pay first when your group starts.</p>
+    <h3 style="margin-top:28px">What can we talk about?</h3>
+    <p style="margin-top:8px"><b>Absolutely anything.</b> Whether it's something you've been struggling with for years, a difficult decision you need to make, something that happened yesterday or simply a thought you'd like to explore. Some examples:</p>
+    <ul class="gtopics"><li>Relationships and jealousy</li><li>Anxiety and overthinking</li><li>Self-esteem and confidence</li><li>Family and friendships</li><li>Career and business</li><li>Money and financial worries</li><li>Loneliness and belonging</li><li>Sexuality and intimacy</li><li>Fear and insecurity</li><li>Motivation and procrastination</li><li>Happiness and fulfilment</li><li>Spirituality and the meaning of life</li><li>Personal and professional challenges</li></ul>
+    <p style="margin-top:18px">These are just examples. There are no predefined topics, and you don't even need to have a problem to participate. Nothing is too big, too small or too personal to bring to the conversation. You decide what you want to share.</p>
+    <h3 style="margin-top:28px">Private coaching</h3>
+    <p style="margin-top:8px">Prefer to work with me individually? Book a private session whenever you need more personal attention or want to explore something in greater depth. Private coaching is available to both members and non-members.</p>
+    <table class="offers" style="margin-top:12px">
+      <tr><td>Private session</td><td>25 minutes</td><td>€85</td></tr>
+      <tr><td>Private session</td><td>50 minutes</td><td>€150</td></tr>
+      <tr class="feat"><td>Private coaching package</td><td>10 × 25 minutes. Save €250, just €60 per session.</td><td>€600</td></tr>
+    </table>
+  </div>
+  <form class="kform" id="gf" novalidate>
+    <h3>Join the waiting list</h3>
+    <p style="margin:0;color:var(--soft);font-size:15px">Groups start on a rolling basis. As soon as five people want roughly the same days and times, a new group starts and I contact you. Signing up is <b>not binding</b>.</p>
+    <div class="row"><label for="gn">Name<input id="gn" type="text" autocomplete="name" required></label><label for="ge">Email<input id="ge" type="email" autocomplete="email" required></label></div>
+    <label for="gp">Phone (optional)<input id="gp" type="tel" autocomplete="tel"></label>
+    <fieldset class="pick"><legend>Which days suit you best?</legend><label><input type="checkbox" name="gd" value="Monday"><span>Mon</span></label><label><input type="checkbox" name="gd" value="Tuesday"><span>Tue</span></label><label><input type="checkbox" name="gd" value="Wednesday"><span>Wed</span></label><label><input type="checkbox" name="gd" value="Thursday"><span>Thu</span></label><label><input type="checkbox" name="gd" value="Friday"><span>Fri</span></label><label><input type="checkbox" name="gd" value="Saturday"><span>Sat</span></label><label><input type="checkbox" name="gd" value="Sunday"><span>Sun</span></label></fieldset>
+    <fieldset class="pick"><legend>Which times suit you best?</legend><label><input type="checkbox" name="gt" value="Morning"><span>Morning (8–12)</span></label><label><input type="checkbox" name="gt" value="Afternoon"><span>Afternoon (12–17)</span></label><label><input type="checkbox" name="gt" value="Evening"><span>Evening (17–21)</span></label></fieldset>
+    <p class="tz" id="gtz" style="margin:0"></p>
+    <label for="gm">Anything you'd like me to know? (optional)<textarea id="gm"></textarea></label>
+    <fieldset class="pick"><legend>I'm interested in</legend><label><input type="radio" name="gplan" value="Drop-in"><span>Drop-in €19</span></label><label><input type="radio" name="gplan" value="Membership"><span>Membership €49/month</span></label><label><input type="radio" name="gplan" value="Not sure yet" checked><span>Not sure yet</span></label></fieldset>
+    <p class="kerr" id="gerr" role="alert"></p>
+    <input id="ghp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <button class="btn" type="submit" id="gsub">Add me to the waiting list</button>
+  </form>
 </div></section>
 
 <section class="band karma" id="karma"><div class="wrap kgrid">
@@ -446,6 +517,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     post({action:'leave',token:lt}).then(j=>{if(j.ok)notice('You have left the waiting list','Thank you for letting the next person move up. Take good care of yourself, and you are always welcome back.');else notice('Already removed','We couldn’t find that place on the list. It may already have been removed.','i');})
       .catch(()=>notice('Something went wrong','Couldn’t update the list right now. Please try the link in your email again.','!'));
     history.replaceState(null,'',location.pathname);}
+  /* Group coaching waiting list */
+  document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const r=document.querySelector('input[name=gplan][value="'+a.dataset.plan+'"]');if(r)r.checked=true;}));
+  const gtz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){return '';}})();
+  document.getElementById('gtz').textContent=gtz?'Times are in your time zone ('+gtz.replace(/_/g,' ')+').':'';
+  document.getElementById('gf').addEventListener('submit',e=>{e.preventDefault();
+    const v=id=>document.getElementById(id).value.trim();const err=document.getElementById('gerr');
+    const pick=n=>[...document.querySelectorAll('input[name='+n+']:checked')].map(i=>i.value);
+    if(!v('gn')||!v('ge')){err.textContent='Please fill in your name and email.';return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('ge'))){err.textContent='Please check your email address.';return;}
+    if(!pick('gd').length||!pick('gt').length){err.textContent='Please choose at least one day and one time that suit you.';return;}
+    err.textContent='';
+    const btn=document.getElementById('gsub');btn.disabled=true;
+    post({action:'groupsignup',plan:(document.querySelector('input[name=gplan]:checked')||{}).value||'',name:v('gn'),email:v('ge'),phone:v('gp'),days:pick('gd'),times:pick('gt'),tz:gtz,note:v('gm'),website:v('ghp')})
+      .then(j=>{if(j.ok){document.getElementById('gf').reset();notice('You are on the waiting list','Thank you. A confirmation is on its way to your email. As soon as there are five of us who suit the same days and times, I will contact you. Signing up is not binding.');}
+        else err.textContent='Something went wrong. Please check your details and try again.';})
+      .catch(()=>{err.textContent='Something went wrong. Please check your connection and try again.';})
+      .finally(()=>{btn.disabled=false;});});
   document.getElementById('kf').addEventListener('submit',e=>{e.preventDefault();
     const v=id=>document.getElementById(id).value.trim();const err=document.getElementById('kerr');const ok=document.getElementById('kok');
     if(!v('kp')||!v('ke')||!v('km')){err.textContent='Please fill in phone, email and what you would like help with.';return;}
