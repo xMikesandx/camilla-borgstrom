@@ -406,7 +406,7 @@ em,i,cite,blockquote{font-style:normal}
 
 <footer class="band" style="padding-block:32px"><div class="wrap"><span>© 2026 Mikael Sandberg</span><a href="mailto:mikael@changetheplot.com" style="color:inherit">mikael@changetheplot.com</a><span>changetheplot.com</span></div></footer>
 
-<div class="notice" id="notice" role="dialog" aria-modal="true" aria-labelledby="nt"><div class="box"><div class="ic" id="ni">✓</div><h3 id="nt"></h3><p id="nx"></p><button class="btn" type="button" id="nc">Close</button></div></div>
+<div class="notice" id="notice" role="dialog" aria-modal="true" aria-labelledby="nt"><div class="box"><div class="ic" id="ni">✓</div><h3 id="nt"></h3><p id="nx"></p><button class="btn" type="button" id="ny" style="display:none;margin:0 6px 10px"></button><button class="btn" type="button" id="nc">Close</button></div></div>
 <script>
 {
   const I={
@@ -454,7 +454,7 @@ em,i,cite,blockquote{font-style:normal}
   $('prev').addEventListener('click',()=>$('days').scrollBy({left:-230,behavior:'smooth'}));
   $('next').addEventListener('click',()=>$('days').scrollBy({left:230,behavior:'smooth'}));
   const post=body=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(r=>r.json());
-  const notice=(title,text,icon,busy)=>{$('nt').textContent=title;$('nx').textContent=text;$('ni').textContent=icon||'✓';$('nc').style.display=busy?'none':'';$('notice').classList.add('on');if(!busy)$('nc').focus();};
+  const notice=(title,text,icon,busy)=>{$('nt').textContent=title;$('nx').textContent=text;$('ni').textContent=icon||'✓';$('ny').style.display='none';$('nc').textContent='Close';$('nc').style.display=busy?'none':'';$('notice').classList.add('on');if(!busy)$('nc').focus();};
   $('nc').addEventListener('click',()=>$('notice').classList.remove('on'));
   $('notice').addEventListener('click',e=>{if(e.target.id==='notice')$('notice').classList.remove('on');});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')$('notice').classList.remove('on');});
@@ -469,11 +469,13 @@ em,i,cite,blockquote{font-style:normal}
         else{err.textContent=BERR[j.error]||'Something went wrong. Please try again.';if(j.error==='taken'||j.error==='slot')load();}})
       .catch(()=>{err.textContent='Something went wrong. Please check your connection and try again.';})
       .finally(()=>{btn.disabled=false;btn.textContent='Confirm booking';});});
-  /* Cancel link from the confirmation email: ?cancel=TOKEN */
+  /* Cancel link from the confirmation email: ?cancel=TOKEN. Opening it only asks; the button cancels. */
   const ct=new URLSearchParams(location.search).get('cancel');
-  if(ct&&API){notice('Cancelling your call…','One moment, please.','…',true);
+  if(ct&&API){notice('Cancel your free call?','Can’t make it? Press “Cancel call” so someone else can have the time.','?');
+    $('nc').textContent='Keep my call';$('ny').textContent='Cancel call';$('ny').style.display='';
+    $('ny').addEventListener('click',()=>{notice('Cancelling your call…','One moment, please.','…',true);
     post({action:'cancel',token:ct}).then(j=>{if(j.ok)notice('Your call is cancelled','Thank you for letting me know. You are welcome to book a new time whenever you like.');else notice('Already cancelled','This call was already cancelled or has passed.','i');load();})
-      .catch(()=>notice('Something went wrong','Couldn’t cancel right now. Please try the link in your email again.','!'));
+      .catch(()=>notice('Something went wrong','Couldn’t cancel right now. Please try the link in your email again.','!'));});
     history.replaceState(null,'',location.pathname);}
   /* Leave link from the waiting-list email: ?leave=TOKEN */
   const lt=new URLSearchParams(location.search).get('leave');
