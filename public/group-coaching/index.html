@@ -222,6 +222,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .notice .ic{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#f6f2ea;color:#b9783a;font-size:28px;line-height:1}
 .notice h3{font-family:Lora,serif;font-size:26px;margin:0 0 10px}
 .notice p{margin:0 0 20px;color:#4a4d57;line-height:1.55}
+.gains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.gains article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 8px}
+.gains h3{font-size:22px;margin-bottom:10px}
+.gains p{color:var(--soft);font-size:16px}
+@media (max-width:900px){.gains{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.gains{grid-template-columns:minmax(0,1fr)}}
 /* No italics: Mikael wants plain J and f everywhere */
 em,i,cite,blockquote{font-style:normal}
 </style>
@@ -239,6 +245,23 @@ em,i,cite,blockquote{font-style:normal}
   <p style="margin-top:22px;max-width:640px;color:#ddd5cb;font-size:18px">Small groups that meet on Zoom every week. Bring your own challenges, ask questions, or simply listen. Drop-in €19 or membership €49/month.</p>
   <div class="cta" style="margin-top:28px"><a class="btn" href="#gf">Join the waiting list <span aria-hidden="true">→</span></a><small style="color:var(--darksoft)">Not binding · I contact you personally before anything is decided</small></div>
 </div></header>
+
+<section class="band" id="gains" style="background:var(--tint)"><div class="wrap">
+  <p class="kick">What you get out of it</p>
+  <h2>More than a conversation. <em>Real change.</em></h2>
+  <p style="margin-top:16px;font-size:18px">Group coaching is a place to understand yourself better, feel less alone and leave with something you can actually use. This is what people take away from the sessions:</p>
+  <div class="gains">
+    <article><h3>You're not alone</h3><p>You discover that other people struggle with the very same things you do. That alone takes away a lot of shame, worry and pressure.</p></article>
+    <article><h3>Clarity</h3><p>Talking it through, and hearing others being coached, helps you see what is really going on and what keeps you stuck.</p></article>
+    <article><h3>Breakthroughs through others</h3><p>Sometimes someone else's story gives you the answer you've been looking for, without you having to say a word.</p></article>
+    <article><h3>Personal coaching</h3><p>When it's your turn, you get focused coaching from me on your own challenge, backed by more than 19 years of experience.</p></article>
+    <article><h3>Tools that work</h3><p>You leave each session with something concrete to try: a new way to think, react or handle a situation, the very same week.</p></article>
+    <article><h3>Change that lasts</h3><p>Reactions and fears are learned, which means they can be unlearned. We look for the root, not just the symptoms.</p></article>
+    <article><h3>Support and belonging</h3><p>You meet people who listen without judging. Many find a sense of connection that carries on long after the session ends.</p></article>
+    <article><h3>Confidence</h3><p>Saying things out loud in a safe group, and being met with understanding, builds the courage to act in real life.</p></article>
+    <article><h3>Perspective</h3><p>Different ages, backgrounds and life stories show you new ways to look at your own situation.</p></article>
+  </div>
+</div></section>
 
 <section class="band" id="group"><div class="wrap kgrid">
   <div>
