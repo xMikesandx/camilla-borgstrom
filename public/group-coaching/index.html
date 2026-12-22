@@ -303,8 +303,7 @@ em,i,cite,blockquote{font-style:normal}
     <fieldset class="pick"><legend>Which times suit you best?</legend><label><input type="checkbox" name="gt" value="Morning"><span>Morning (8–12)</span></label><label><input type="checkbox" name="gt" value="Afternoon"><span>Afternoon (12–17)</span></label><label><input type="checkbox" name="gt" value="Evening"><span>Evening (17–21)</span></label></fieldset>
     <p class="tz" id="gtz" style="margin:0"></p>
     <label for="gm">Anything you'd like me to know? (optional)<textarea id="gm"></textarea></label>
-    <fieldset class="pick"><legend>I'm interested in</legend><label><input type="radio" name="gplan" value="Drop-in"><span>Drop-in €19</span></label><label><input type="radio" name="gplan" value="Membership"><span>Membership €49/month</span></label><label><input type="radio" name="gplan" value="Not sure yet" checked><span>Not sure yet</span></label><label><input type="radio" name="gplan" value="Live in Da Nang"><span>Live in Da Nang (in person, free)</span></label></fieldset>
-    <p id="gdn" style="margin:0;color:var(--soft);font-size:15px;display:none">You have chosen the in-person group in Da Nang. It is <strong>completely free</strong>. Venue and dates are not set yet. I will contact you personally when we have enough people.</p>
+    <fieldset class="pick"><legend>I'm interested in</legend><label><input type="radio" name="gplan" value="Drop-in"><span>Drop-in €19</span></label><label><input type="radio" name="gplan" value="Membership"><span>Membership €49/month</span></label><label><input type="radio" name="gplan" value="Not sure yet" checked><span>Not sure yet</span></label></fieldset>
     <p class="kerr" id="gerr" role="alert"></p>
     <input id="ghp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <button class="btn" type="submit" id="gsub">Add me to the waiting list</button>
@@ -336,11 +335,6 @@ em,i,cite,blockquote{font-style:normal}
     history.replaceState(null,'',location.pathname);}
   /* Group coaching waiting list */
   document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const r=document.querySelector('input[name=gplan][value="'+a.dataset.plan+'"]');if(r)r.checked=true;}));
-  /* Da Nang poster QR: ?city=danang preselects the in-person group */
-  const gdn=()=>{const r=document.querySelector('input[name=gplan]:checked');document.getElementById('gdn').style.display=r&&r.value==='Live in Da Nang'?'block':'none';};
-  document.querySelectorAll('input[name=gplan]').forEach(r=>r.addEventListener('change',gdn));
-  document.getElementById('gf').addEventListener('reset',()=>setTimeout(gdn,0));
-  if(new URLSearchParams(location.search).get('city')==='danang'){const r=document.querySelector('input[name=gplan][value="Live in Da Nang"]');r.checked=true;gdn();requestAnimationFrame(()=>document.getElementById('gf').scrollIntoView());}
   const gtz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){return '';}})();
   document.getElementById('gtz').textContent=gtz?'Times are in your time zone ('+gtz.replace(/_/g,' ')+').':'';
   document.getElementById('gf').addEventListener('submit',e=>{e.preventDefault();
@@ -352,7 +346,7 @@ em,i,cite,blockquote{font-style:normal}
     err.textContent='';
     const btn=document.getElementById('gsub');btn.disabled=true;
     const gp=(document.querySelector('input[name=gplan]:checked')||{}).value||'';
-    post({action:'groupsignup',plan:gp,name:v('gn'),email:v('ge'),phone:v('gp'),days:pick('gd'),times:pick('gt'),tz:gtz,note:((gp==='Live in Da Nang'?'[LIVE IN DA NANG] ':'')+v('gm')).trim(),website:v('ghp')})
+    post({action:'groupsignup',plan:gp,name:v('gn'),email:v('ge'),phone:v('gp'),days:pick('gd'),times:pick('gt'),tz:gtz,note:v('gm'),website:v('ghp')})
       .then(j=>{if(j.ok){document.getElementById('gf').reset();notice('You are on the waiting list','Thank you. A confirmation is on its way to your email. When there are enough of us for the same days and times, I will contact you personally so we can agree on the details. Joining the list is not binding.');}
         else err.textContent='Something went wrong. Please check your details and try again.';})
       .catch(()=>{err.textContent='Something went wrong. Please check your connection and try again.';})
