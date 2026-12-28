@@ -234,6 +234,14 @@ em,i,cite,blockquote{font-style:normal}
 .gains article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 8px}
 .gains h3{font-size:24px;margin-bottom:10px}
 .gains p{color:var(--soft);font-size:17px}
+.top{position:relative;overflow:hidden;padding-top:clamp(120px,13vw,160px)}
+.top .wrap{position:relative;z-index:2}
+.top h1,.top .wrap>p,.top .free{max-width:620px!important}
+.top .free span{flex:1 1 200px}
+@media(min-width:761px) and (max-width:1100px){.top h1,.top .wrap>p{max-width:46vw!important}}
+.top .photo{position:absolute;top:0;right:0;bottom:0;width:min(58%,820px);background:url(/img/mikael.jpg) center 18%/cover no-repeat}
+.top .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark) 0%,rgba(25,23,22,.82) 22%,rgba(25,23,22,.25) 55%,rgba(25,23,22,.15) 100%),linear-gradient(0deg,var(--dark) 0%,rgba(25,23,22,0) 30%)}
+@media(max-width:760px){.top{padding-top:0}.top .photo{position:relative;width:auto;height:78vw;max-height:440px;margin:0 calc(-1*max(5vw,16px))}.top .photo::after{background:linear-gradient(0deg,var(--dark) 2%,rgba(25,23,22,.1) 50%,rgba(25,23,22,.1) 70%,rgba(25,23,22,.75) 100%)}.top .wrap{margin-top:-28px}}
 .free{display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:var(--gold);color:#191716;border-radius:20px;padding:22px 28px;margin-top:30px;max-width:760px}
 .free b{font:500 56px/1 Lora,serif}
 .free span{font-size:19px;font-weight:600;max-width:440px}
@@ -248,7 +256,7 @@ em,i,cite,blockquote{font-style:normal}
   <a class="logo" href="/">mikael<span>sandberg</span></a>
 </div></nav>
 
-<header class="band karma" id="top" style="padding-top:clamp(120px,13vw,160px)"><div class="wrap">
+<header class="band karma top" id="top"><div class="photo" role="img" aria-label="Mikael Sandberg"></div><div class="wrap">
   <p class="kick" style="color:var(--darkink);letter-spacing:.14em;text-transform:uppercase">For expats &amp; digital nomads in Da Nang</p>
   <h1>Free group coaching <em>in Da Nang.</em></h1>
   <p style="margin:18px 0 0;font:400 clamp(22px,2.4vw,30px)/1.3 Lora,serif;color:#ece5dc;max-width:760px">Different people. Different stories. Surprisingly similar problems.</p>
